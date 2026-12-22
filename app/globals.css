@@ -1,34 +1,84 @@
 @import "tailwindcss";
 
+/* Colours sampled from the seminar flyers. */
 @theme {
-  --color-teal-900: #045A58;
-  --color-red-500: #ED3237;
-  --color-orange-500: #F58634;
-  --color-yellow-400: #FFCA06;
-  --color-cream-50: #F7F5EF;
-  --color-ink-900: #0C1917;
+  --color-forest: #00210f;
+  --color-pine: #003d1f;
+  --color-leaf: #006b35;
+  --color-signal: #00be5c;
+  --color-sun: #ffd33b;
+  --color-amber: #f7b32b;
+  --color-mint: #b3ebcb;
+  --color-mist: #e4f2ea;
+  --color-ink: #0b1a12;
+  --color-body: #44564b;
+  --color-line: #cfdcd4;
+  --color-error: #b3261e;
 
-  --font-sans: var(--font-atyp), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background-color: var(--color-cream-50);
-  color: var(--color-ink-900);
+  background: #fff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
-/* Subtle Hover Scales & Focus States */
-.hover-lift {
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+h1,
+h2 {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-.hover-lift:hover {
-  transform: translateY(-2px);
+h3 {
+  letter-spacing: -0.025em;
 }
 
-/* Keyboard Accessibility Focus */
-*:focus-visible {
-  outline: 3px solid var(--color-yellow-400);
+:focus-visible:not([tabindex="-1"]) {
+  outline: 3px solid var(--color-sun);
   outline-offset: 2px;
+}
+
+/* On white, yellow alone is too faint to see. */
+.on-light :focus-visible:not([tabindex="-1"]) {
+  outline-color: var(--color-leaf);
+}
+
+/* The flyer backdrop: green falling to near-black, with contour lines. */
+.flyer {
+  background-color: var(--color-pine);
+  background-image: url("/images/contours.svg"), linear-gradient(155deg, #006f38 0%, #004a25 45%, #00210f 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+/* The square green bar behind key words. Never rounded. */
+.bar {
+  display: inline-block;
+  background: var(--color-signal);
+  color: var(--color-forest);
+  padding: 0.02em 0.18em 0.08em;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Headings that receive focus after a step change are not controls, so no ring. */
+[tabindex="-1"]:focus,
+.on-light [tabindex="-1"]:focus-visible {
+  outline: none !important;
 }

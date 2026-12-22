@@ -1,25 +1,28 @@
-import type { Metadata } from "next";
-import { atyp } from "./font";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { inter } from "./font";
+import { event } from "./lib/event";
+import "./globals.css";
+
+const title = `${event.seriesName}: register free`;
+const description = `A free 90-minute online seminar for students, parents and anyone planning to study abroad. ${event.dateLong}, ${event.timeStart}, live on Zoom.`;
 
 export const metadata: Metadata = {
-  title: "PiKiNiC — Get Your UK University Offer in 24-48 Hours",
-  description: "Learn the direct admissions system Nigerian professionals and parents are using to secure UK offers before September intake closes.",
+  metadataBase: new URL(event.siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Pikinic Edu Consult", type: "website", locale: "en_NG" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#00210f" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${atyp.variable} h-full antialiased scroll-smooth`}
-    >
-      <body className="min-h-full flex flex-col bg-cream-50 text-ink-900">
+    <html lang="en" className={`${inter.variable} antialiased`}>
+      <body>
         {children}
         <Analytics />
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
@@ -29,4 +32,3 @@ export default function RootLayout({
     </html>
   );
 }
-
