@@ -61,14 +61,14 @@ export const programme = [
   { time: "11:05", title: "Adeniyi Akitoye", detail: "Managing Director, Pikinic" },
   { time: "11:25", title: "Money ready", detail: "Budgets, proof of funds and avoiding debt" },
   { time: "11:45", title: "An alumnus story", detail: "Someone who has made the move. Speaker to be announced" },
-  { time: "12:00", title: "Your questions", detail: "Answered live, including the ones you send when you register" },
+  { time: "12:00", title: "Your questions", detail: "Ask the speakers anything, answered live" },
   { time: "12:20", title: "The pledge", detail: "And how to book a free 1-on-1 consultation" },
 ];
 
 export const faqs = [
   { q: "Is it really free?", a: "Yes. The seminar is free, and so is the 1-on-1 consultation afterwards if you want one." },
   { q: "How do I get the Zoom link?", a: "We send it by email and WhatsApp before the session, so use an address and number you check." },
-  { q: "Can parents attend?", a: "Yes, it is for parents too. If you have more than one child planning to study abroad, you can register again for each of them." },
+  { q: "Can parents attend?", a: "Yes, it is for parents too. One registration is enough, even if you have more than one child planning to study abroad." },
   { q: "I haven't applied anywhere yet. Is it for me?", a: "Yes. Come if you are still deciding, already applying, holding an offer or about to travel." },
   { q: "What if I can't make it on the day?", a: "Register anyway. We send the replay to everyone who registered." },
 ];

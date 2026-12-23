@@ -1,20 +1,9 @@
 import { z } from "zod";
 
-// The approved 15 questions. The registration API in Pikinic.ng must accept the same values.
+// The short form: contact details, role and consultation. Admissions asks the rest later.
+// The registration API in Pikinic.ng must accept the same values.
 export const roles = ["Student", "Parent / guardian", "Prospect (planning to apply)", "Other"] as const;
-export const countries = ["UK", "USA", "Italy", "Thailand", "Not sure yet", "Other"] as const;
-export const intakes = ["May 2027", "September 2027", "2028 or later", "Not sure yet"] as const;
-export const levels = ["Undergraduate", "Master's", "PhD", "Other"] as const;
-export const stages = [
-  "Haven't applied yet",
-  "Applying now",
-  "Got an admission offer",
-  "Got my visa",
-  "Already studying abroad",
-] as const;
-export const interests = ["Mind Ready", "Money Ready", "Mission Ready", "All three"] as const;
-export const consultations = ["Yes, please contact me", "Maybe later", "No, thanks"] as const;
-export const channels = ["Instagram", "TikTok", "Facebook", "WhatsApp", "Friend or family", "Pikinic team", "Other"] as const;
+export const consultations = ["Yes, please contact me", "No, thanks"] as const;
 
 /** 0803… and 803… become +234803…; anything else keeps its own country code. */
 export function normalisePhone(value: string) {
@@ -38,16 +27,7 @@ export const seminarSchema = z.object({
       message: "Please enter a valid WhatsApp number.",
     }),
   role: z.enum(roles, { error: choose }),
-  childName: z.string().trim().max(120).optional(),
-  city: z.string().trim().max(120).optional(),
-  countries: z.array(z.enum(countries), { error: "Please choose at least one." }).min(1, "Please choose at least one."),
-  intake: z.enum(intakes, { error: choose }),
-  level: z.enum(levels, { error: choose }),
-  stage: z.enum(stages, { error: choose }),
-  interest: z.enum(interests, { error: choose }),
-  question: z.string().trim().max(1000, "Please keep this under 1,000 characters.").optional(),
   consultation: z.enum(consultations, { error: choose }),
-  channel: z.enum(channels, { error: choose }),
   consent: z.literal(true, { error: "We need your permission to send the Zoom link." }),
 });
 

@@ -1,10 +1,10 @@
 import { event } from "../lib/event";
 
 /** The seminar pass. It fills in as the visitor answers the form. */
-export default function Pass({ name, going, starting }: { name?: string; going?: string; starting?: string }) {
+export default function Pass({ name, role }: { name?: string; role?: string }) {
   const rows = [
-    { label: "Going to", value: going || "Somewhere new" },
-    { label: "Starting", value: starting || "When you're ready" },
+    { label: "Joining as", value: role?.replace(/ \(.*/, "") || "Student or parent" },
+    { label: "Seat", value: "Free" },
   ];
   return (
     <div className="grid grid-cols-[1fr_auto] text-white">
